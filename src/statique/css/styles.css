@@ -1,0 +1,366 @@
+:root {
+  color-scheme: light;
+  --bg-color: #FAF9F6;
+  --bg-dots: rgba(0, 0, 0, 0.05);
+  --text-primary: #111315;
+  --text-secondary: #4E545C;
+  --accent-color: #1230FF;
+  --border-color: #111315;
+  --border-muted: #E2E4E6;
+  --card-bg: #FFFFFF;
+
+  /* Polices du système : aucune ressource externe. */
+  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: ui-monospace, 'Cascadia Mono', Consolas, Menlo, monospace;
+}
+
+/* Le mode nuit suit le système, sauf si le bouton a imposé un choix.
+   Les deux blocs doivent rester identiques. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg-color: #080A10;
+    --bg-dots: rgba(255, 255, 255, 0.035);
+    --text-primary: #ECEFF4;
+    --text-secondary: #929CAE;
+    --accent-color: #818CF8;
+    --border-color: #ECEFF4;
+    --border-muted: #1E2530;
+    --card-bg: #0F131A;
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg-color: #080A10;
+  --bg-dots: rgba(255, 255, 255, 0.035);
+  --text-primary: #ECEFF4;
+  --text-secondary: #929CAE;
+  --accent-color: #818CF8;
+  --border-color: #ECEFF4;
+  --border-muted: #1E2530;
+  --card-bg: #0F131A;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-color);
+  background-image: radial-gradient(var(--bg-dots) 1px, transparent 0);
+  background-size: 28px 28px;
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 1.05rem;
+  line-height: 1.8;
+  overflow-wrap: break-word;
+}
+
+h1, h2, h3 {
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 3px;
+}
+
+a:hover {
+  color: var(--accent-color);
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent-color);
+  outline-offset: 3px;
+}
+
+main:focus {
+  outline: none;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  padding: 0.5rem 1rem;
+  background: var(--card-bg);
+}
+
+.skip-link:focus {
+  left: 0.5rem;
+  top: 0.5rem;
+  z-index: 1;
+}
+
+.site-wrapper {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* En-tête */
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem 1.5rem;
+  padding: 1.5rem 0;
+  margin-bottom: 4rem;
+  border-bottom: 2px solid var(--border-color);
+}
+
+.site-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 1.6rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+}
+
+.logo-dot {
+  width: 10px;
+  height: 10px;
+  background-color: var(--accent-color);
+  border-radius: 50%;
+}
+
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.5rem;
+}
+
+.nav-link,
+.toggle-theme {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+}
+
+.nav-link {
+  padding: 0.3rem 0;
+  text-decoration: none;
+}
+
+.nav-link:hover {
+  text-decoration: underline;
+}
+
+.toggle-theme {
+  padding: 0.5rem 0.75rem;
+  background: var(--card-bg);
+  color: var(--text-primary);
+  border: 2px solid var(--border-color);
+  cursor: pointer;
+}
+
+.toggle-theme:hover {
+  color: var(--accent-color);
+}
+
+/* Accueil */
+.hero-section {
+  margin-bottom: 4rem;
+  padding-left: 1.5rem;
+  border-left: 3px solid var(--accent-color);
+}
+
+.hero-title {
+  margin: 0 0 1rem;
+  font-size: 3.8rem;
+}
+
+.hero-subtitle {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 1.3rem;
+  line-height: 1.6;
+}
+
+.posts-list {
+  margin-bottom: 4rem;
+}
+
+.post-card {
+  padding: 2rem 0;
+  border-bottom: 1px solid var(--border-muted);
+}
+
+.post-card:last-child {
+  border-bottom: none;
+}
+
+.post-card-meta {
+  margin: 0 0 0.75rem;
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+}
+
+.post-card-title {
+  margin: 0 0 1rem;
+  font-size: 2rem;
+}
+
+.post-card-title a {
+  text-decoration: none;
+}
+
+.post-card-title a:hover {
+  text-decoration: underline;
+}
+
+.post-card-excerpt {
+  margin: 0;
+  color: var(--text-secondary);
+}
+
+/* Article */
+.post-article {
+  margin-bottom: 4rem;
+}
+
+.post-header {
+  margin-bottom: 3rem;
+}
+
+.post-title {
+  margin: 0 0 1.5rem;
+  font-size: 3.4rem;
+}
+
+.post-meta {
+  margin: 0;
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+}
+
+.post-description {
+  margin: 1.5rem 0;
+  color: var(--text-secondary);
+  font-size: 1.25rem;
+  line-height: 1.6;
+}
+
+.post-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tag-badge {
+  padding: 0.2rem 0.75rem;
+  background-color: var(--border-muted);
+  color: var(--text-secondary);
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+}
+
+.post-content {
+  font-size: 1.15rem;
+  line-height: 1.85;
+}
+
+.post-content p {
+  margin: 0 0 1.5rem;
+}
+
+.post-content h2 {
+  margin: 3.5rem 0 1.2rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid var(--border-color);
+  font-size: 2rem;
+}
+
+.post-content h3 {
+  margin: 2.5rem 0 1rem;
+  font-size: 1.5rem;
+}
+
+.post-content blockquote {
+  margin: 2.5rem 0;
+  padding-left: 1.5rem;
+  border-left: 4px solid var(--accent-color);
+  color: var(--text-secondary);
+  font-size: 1.2rem;
+  font-style: italic;
+}
+
+.post-content table {
+  width: 100%;
+  margin: 2rem 0;
+  border-collapse: collapse;
+}
+
+.post-content th,
+.post-content td {
+  padding: 0.5rem 0.75rem;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.post-content hr {
+  margin: 3rem 0;
+  border: 0;
+  border-top: 2px solid var(--border-color);
+}
+
+.post-footer-nav {
+  margin-top: 4rem;
+}
+
+/* Pied de page */
+.site-footer {
+  margin-top: auto;
+  padding: 2rem 0;
+  border-top: 2px solid var(--border-color);
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+}
+
+.license-logo {
+  width: 120px;
+  height: auto;
+}
+
+@media (max-width: 768px) {
+  .site-wrapper {
+    padding: 0 1.25rem;
+  }
+
+  .site-header {
+    margin-bottom: 2.5rem;
+  }
+
+  .hero-title {
+    font-size: 2.8rem;
+  }
+
+  .post-title {
+    font-size: 2.1rem;
+  }
+
+  .post-card-title,
+  .post-content h2 {
+    font-size: 1.6rem;
+  }
+}
