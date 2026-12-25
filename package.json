@@ -1,0 +1,19 @@
+{
+  "name": "opinions",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Générateur du blog Opinions",
+  "license": "MIT",
+  "type": "commonjs",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node build.js",
+    "test": "node verifier.js"
+  },
+  "dependencies": {
+    "gray-matter": "4.0.3",
+    "marked": "18.0.6"
+  }
+}

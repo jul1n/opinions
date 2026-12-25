@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{title}}</title>
+  <meta name="description" content="{{description}}">
+  <link rel="canonical" href="{{canonical_url}}">
+
+  <meta property="og:type" content="{{og_type}}">
+  <meta property="og:title" content="{{title}}">
+  <meta property="og:description" content="{{description}}">
+  <meta property="og:url" content="{{canonical_url}}">
+  <meta property="og:site_name" content="Opinions">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:image" content="{{image}}">
+  <meta property="og:image:alt" content="Logo du blog Opinions">
+  <meta name="twitter:card" content="summary">
+  {{{extra_head}}}
+
+  <link rel="icon" href="{{racine}}favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" href="{{racine}}favicon-32x32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="{{racine}}favicon-16x16.png" type="image/png" sizes="16x16">
+  <link rel="apple-touch-icon" href="{{racine}}apple-touch-icon.png">
+  <link rel="alternate" type="application/rss+xml" href="{{racine}}feed.xml" title="Opinions">
+  <link rel="alternate" type="text/plain" href="{{racine}}llms.txt" title="Version texte pour les IA">
+  <link rel="stylesheet" href="{{racine}}css/styles.css">
+  <script src="{{racine}}js/theme.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+  <div class="site-wrapper">
+    <header class="site-header">
+      <a href="{{racine}}" class="site-logo"><span class="logo-dot"></span>Opinions</a>
+      <nav class="site-nav" aria-label="Navigation principale">
+        <a href="{{racine}}" class="nav-link">Articles</a>
+        <a href="{{racine}}about.html" class="nav-link">À propos</a>
+        <button type="button" class="toggle-theme" id="toggle-theme" hidden>Mode Nuit</button>
+      </nav>
+    </header>
+
+    <main class="site-main" id="contenu" tabindex="-1">
+{{{content}}}
+    </main>
+
+    <footer class="site-footer">
+      <p class="footer-links">
+        <a href="{{racine}}feed.xml">Flux RSS</a>
+        <a href="{{racine}}sitemap.xml">Plan du site</a>
+        <a href="{{racine}}llms.txt">llms.txt</a>
+      </p>
+      <p>
+        <a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">
+          <img alt="Licence Creative Commons" src="{{racine}}img/cc-by-nc-sa.png" class="license-logo">
+        </a>
+      </p>
+      <p>
+        Ce contenu est mis à disposition selon les termes de la
+        <a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">Licence Creative Commons Attribution - Pas d’Utilisation Commerciale - Partage dans les Mêmes Conditions 4.0 International</a>.
+      </p>
+    </footer>
+  </div>
+</body>
+</html>
